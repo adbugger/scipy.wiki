@@ -12,3 +12,9 @@ This wiki is mainly for recording the weekly coding tasks and my personal checkl
     * [Paper 2](https://drive.google.com/open?id=0B8eIxktYn__PYzBxZXpKVHJRS09QZ3JITFhxbHhRRkZwZkFB)
 
 Documentation and tests as required. Since the apply method has not been implemented as of now, the testing process will consist of trivial/identity rotations.
+
+#### Comments from a mentor
+
+- I would suggest alternative names: `quaternion -> quat` (probably `quaternion` is better, but still consider it) and `matrix -> dcm` (this, I think, is a better and more specific name for our application).
+- I'm quite sure that each `from_...` should accept either a single object or a stack of objects. So either `[N x 4]` or just `4` for `to_quaternion`. And `to_...` also should return either a single object or a stack of objects, depending on how `Rotation` was created.
+- As an alternative I suggest to consider `as_...` instead of `to_...`.
