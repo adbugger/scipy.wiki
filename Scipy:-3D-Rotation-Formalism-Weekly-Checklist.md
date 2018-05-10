@@ -16,5 +16,5 @@ Documentation and tests as required. Since the apply method has not been impleme
 #### Comments from a mentor
 
 - I would suggest alternative names: `quaternion -> quat` (probably `quaternion` is better, but still consider it) and `matrix -> dcm` (this, I think, is a better and more specific name for our application).
-- I'm quite sure that each `from_...` should accept either a single object or a stack of objects. So either `[N x 4]` or just `4` for `to_quaternion`. And `to_...` also should return either a single object or a stack of objects, depending on how `Rotation` was created.
+- I'm quite sure that each `from_...` should accept either a single object or a stack of objects. So either `[N x 4]` or just `4` for `from_quaternion`. And `to_...` also should return either a single object or a stack of objects, depending on how `Rotation` was created.
 - As an alternative I suggest to consider `as_...` instead of `to_...`.
