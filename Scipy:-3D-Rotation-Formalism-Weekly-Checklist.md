@@ -23,3 +23,12 @@ Documentation and tests as required. Since the apply method has not been impleme
 - `quat` is indeed shorter and will be easier to write code in. However I think we can add a few characters for the sake of descriptive ability, so I will stick with `quaternion`. Agree with you on the `dcm` part.
 - I should have been clearer on this point. I always had in mind that each `from_...` and `to_...` method will accept/return a single object or a matrix of numbers, that is, either `4` or `[N x 4]`.
 - Now that you mention it, I think `as_...` will be better than `to_...`. It emphasizes that we're simply returning a representation, not modifying the underlying object.
+
+***
+
+## Week 2:
+- [ ] `from_rotvec`: Initialization from rotation vector. Norm of rotation vector is angle and direction is axis. Use Taylor expansion for small angles to prevent floating point inconsistencies.
+- [ ] `to_rotvec`: Conversion of quaternion to rotation vector. Derive the Taylor expansion for this case.
+- [ ] `from_angles`: Initialization from Euler angles. There are certain API decisions that need to be made after discussion.
+- [ ] `as_angles`: Read paper (to be shared by mentor) and implement. Keep in mind transforms3D package.
+Completion of both the `..._angles` functions is slightly ambitious and may not be possible.
