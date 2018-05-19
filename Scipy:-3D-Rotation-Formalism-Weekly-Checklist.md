@@ -31,4 +31,5 @@ Documentation and tests as required. Since the apply method has not been impleme
 - [ ] `to_rotvec`: Conversion of quaternion to rotation vector. Derive the Taylor expansion for this case.
 - [ ] `from_angles`: Initialization from Euler angles. There are certain API decisions that need to be made after discussion.
 - [ ] `as_angles`: Read paper (to be shared by mentor) and implement. Keep in mind transforms3D package.
+
 Completion of both the `..._angles` functions is slightly ambitious and may not be possible.
