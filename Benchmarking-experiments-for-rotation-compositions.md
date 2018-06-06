@@ -4,6 +4,11 @@ This table contains the benchmarks for the rotation composition process. There a
  - `N` rotations composed with a single rotation. For this we have 2 options:
      - Broadcast the single quaternion to `N x 4` and use `compose_quat`
      - Prevent unnecessary copying by converting the single quaternion to appropriate `4 x 4` matrix and use `np.dot()` for a matrix vector multiplication.
+
+### Comments from a mentor
+
+- If it's not too much trouble I suggest you to try conversion and `np.einsum` (compare with `np.matmul` as well) when we compose `N` and `N` rotations.
+- I think doing literate broadcast of 1 quaternion is not a great idea. Try implementation without it, I guess that `np.cross` can do smart broadcasting inside.
   
 Here I have benchmarked the second case only. Here is the `quaternion` approach
 ```python
@@ -62,3 +67,7 @@ n | Quaternion | Matrix
 10000 | `932 µs ± 37.6 µs` | `108 µs ± 408 ns`
 
 At least for multiple rotations composed with a single one, the matrix approach appears to be better.
+
+### Comments from a mentor
+
+From the looks of it the Matrix approach is consistently and considerably better. Although you should eliminate the literate broadcasting of quaternions and check again.
