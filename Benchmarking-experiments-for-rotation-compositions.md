@@ -23,12 +23,7 @@ def _compose_quat(p, q):
     return product
 
 def quat_composition(P, Q):
-    # p contains N rotations
-    # q contains a single rotation: q._single == True
-    # (Handle 2D single quaternion later)
-    p = P.as_quaternion()
-    q = Q.as_quaternion()
-    return R.from_quaternion(_compose_quat(p, q[None, :]), normalized=True)
+    return R.from_quaternion(_compose_quat(P._quat, Q._quat), normalized=True)
 ```
 And here is the updated matrix approach to handle the general case of `N by N` compositions.
 ```python
