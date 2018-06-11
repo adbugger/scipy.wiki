@@ -87,7 +87,7 @@ n_p | n_q | Quaternion | Matrix (`np.einsum`) | Matrix (`np.dot`)
 1000 | 1 | `165 µs ± 2.05 µs` | `53.8 µs ± 1.6 µs` | `27.3 µs ± 938 ns`
 10000 | 1 | `882 µs ± 21 µs` | `336 µs ± 12 µs` | `113 µs ± 1.36 µs`
 100000 | 1 | `15.1 ms ± 649 µs` | `3.39 ms ± 37.8 µs` | `1.25 ms ± 171 µs`
-1000000 | 1 | `174 ms ± 9.56 ms` | `18.6 ms ± 990 µs` | `38.1 ms ± 1.63 ms`
+1000000 | 1 | `150 ms ± 6.89 ms` | `39.9 ms ± 2.08 ms` | `19.8 ms ± 1.55 ms`
 
 __RESULT__: By removing the literate broadcast, we do shave off a few microseconds but overall `np.dot()` approach is still better.
 
