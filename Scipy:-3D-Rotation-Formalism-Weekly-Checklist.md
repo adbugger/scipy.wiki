@@ -3,8 +3,14 @@ Welcome to the wiki for scipy's GSoC 2018 project. The official blog for this pr
 
 This wiki is mainly for recording the weekly coding tasks and my personal checklist.
 
+## Week 6:
+- [ ] Pull request [#8945](https://github.com/scipy/scipy/pull/8945) into scipy has been opened. This is a major milestone as it represents completion of the first phase of the project.
+- [ ] Initial implementation of quaternion slerp has already been pushed. Fix merge conflicts once main `rotation` branch if finalised.
+
+***
+
 ## Week 4:
-- [ ] Rotation composition: For this we support the following 2 cases:
+- [x] Rotation composition: For this we support the following 2 cases:
     - Composing `N` rotations with `N` rotations. This is relatively straightforward as we already have the `compose_quat` function implemented.
     - Composing `N` rotations with a single rotation. For this there are 2 possible implementations:
         - Broadcast the single quaternion to `N` and use the `compose_quat` function.
@@ -15,7 +21,7 @@ This wiki is mainly for recording the weekly coding tasks and my personal checkl
     - Benchmarks will be made for these 2 approaches and uploaded to the wiki.
     - We will use the `__mul__` operator for this.
 
-- [ ] Rotation application: Again there are multiple cases for this:
+- [x] Rotation application: Again there are multiple cases for this:
     - Multiple rotation on a single point. In which case, the Rodrigues formula approach using vector cross and dot products makes sense.
     - Single rotation on multiple points. Here, there are two possible approaches:
         - Again, the Rodrigues formula approach might be appropriate.
@@ -26,11 +32,13 @@ This wiki is mainly for recording the weekly coding tasks and my personal checkl
     - Do we overload the `__mul__` operator, or use the `__matmul__` operator for this, implement another function `Rotation.apply()`?
     - Should there be an optional `reversed` flag in the function to allow the user to apply the inverse rotation?
 
-- [ ] Rotation inversion: Pretty straightforward implementation.
+- [x] Rotation inversion: Pretty straightforward implementation.
     
     API decisions for this:
     - Invert the rotation as soon as the `Rotation.inv()` function is called and return a new object.
     - Return a new object with the same quaternions but with a `self._inverted` flag added. We make minor modifications to the code to check for this flag, and perform the inversion when we actually require it, sort of like a lazy evaluation scheme.
+
+__UPDATE__: It took a bit longer because we needed to discuss optimization vs maintainability.
 
 ***
 
